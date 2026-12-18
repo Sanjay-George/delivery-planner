@@ -9,7 +9,7 @@ A simple tool to help plan project delivery within dynamic teams, built with Tim
 
 It answers questions like:
 
-- **When can we realistically finish?** Each project's finish date, based on the estimates and the team as it grows.
+- **When can we realistically deliver?** Each project's finish date, based on the estimates and the team as it grows.
 - **Where would more people help?** How many people to add, in which team, and which projects finish sooner.
 - **What happens if priorities change?** Which deliveries move, and by how much.
 
@@ -39,8 +39,6 @@ To plan your own work:
 1. Click **New plan**.
 2. On **Setup**, fill in teams, projects and tasks.
 3. Click **Plan** (between **Setup** and **Schedule**). The timeline appears under **Schedule**.
-
-Edits save automatically, and Ctrl/⌘+Z undoes them. The first start downloads Maven and npm dependencies; later starts reuse them.
 
 | Command | What it does |
 |---|---|
