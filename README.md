@@ -67,19 +67,19 @@ Good to know:
 
 Three questions from the **Sample roadmap** that `make dev` adds on first start, and how the planner answers them.
 
-### When will we finish, and what's holding us back?
+### When will we deliver all projects, and what's holding us back?
 
 ![Base schedule: everything done Mar 19, 2027 with 2 of 2 deadlines met, and the By team view showing Dev busy almost every day while PO and QA have spare capacity.](docs/screenshots/team-load.png)
 
 **Mar 19, 2027, with both deadlines met. Dev is the bottleneck:** 82% busy until everything is done, while PO (17%) and QA (29%) have room to spare.
 
-### Where would one more person help?
+### Where would one more FTE help?
 
 ![Overview of Base, +1 Dev, +1 QA and Billing first: finish dates, deadlines met, each project's finish per scenario, and each team's load.](docs/screenshots/overview.png)
 
 **Add a developer, not a tester.** +1 Dev finishes everything 9 working days earlier. +1 QA leaves the finish date unchanged, because QA was never the constraint.
 
-### What if Billing goes first?
+### What if Billing module is prioritized?
 
 ![Billing first compared with Base: Billing finishes 26 working days earlier while the Customer portal relaunch finishes 21 working days later.](docs/screenshots/priorities.png)
 
