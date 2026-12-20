@@ -49,33 +49,18 @@ To plan your own work:
 
 ## How the planner decides
 
-Planning runs on the open-source [Timefold Solver](https://github.com/TimefoldAI/timefold-solver). This project adds the planning model, simulator and scoring rules.
+The planner uses [Timefold Solver](https://github.com/TimefoldAI/timefold-solver) to try many ways of assigning people to tasks, and keeps the best plan it finds. A plan is better if it has, in this order:
 
-The solver picks the order in which tasks get people, not dates. The simulator turns that order into a schedule. The solver then tries other orders until it stops finding better ones.
+1. **Fewer late days.** Every deadline counts, so a P2 deadline can push a P1 project later.
+2. **Higher priorities done sooner.** P1 projects finish as early as possible, then P2, down to P5.
+3. **Everything done sooner.**
 
-```
-  task order ──► simulator ──► schedule ──► score
-      ▲                                       │
-      └────────── try a better order ◄────────┘
-```
+Good to know:
 
-**Where it starts.** The first order puts P1 projects first, then P2 and so on, keeping the Setup order within each priority. A task always comes after the tasks it waits for. When you plan again, the solver starts from the previous plan, so planning again with the same inputs never gives a worse result.
-
-**How a schedule is built.** The simulator steps through working days (Monday to Friday). Each team goes down the order and assigns a free person to every task that is ready: the tasks it waits for are done, and its "not before" date has passed. Each additional person on a task, up to its **max people**, has a separate place in the order. The solver therefore also decides whether a task gets a second person before another task gets its first. People are assigned again whenever a task finishes, a task becomes ready, or a team changes size, so nobody sits idle while there is work to do.
-
-**More people isn't twice as fast.** Only part of a task can be split between people: 80% by default. With 2 people, 20 person-days take 12 days, not 10.
-
-```
-days = person-days × (p + people × (1 − p)) / people        p = the share that can be split (0.8)
-```
-
-**What makes one plan better than another.** Plans are compared using these rules, in order. A later rule only breaks ties.
-
-1. Fewest late working days across all project and task deadlines. This means a deadline in a P2 project can push a P1 project later.
-2. Higher priorities finish first: P1 projects as early as possible, then P2, and so on down to P5. A P1 finish date is never traded for an earlier P2 one.
-3. Everything finishes as early as possible. This keeps the plan compact.
-
-**How long it searches.** The solver searches for up to 30 seconds per plan. It stops early after 10 seconds without finding a better order. To change this, set `SOLVER_TIME_LIMIT` and `SOLVER_UNIMPROVED_LIMIT` in `.env` (copy `.env.example`), then run `make dev` again.
+- **Only working days count** (Monday to Friday). A task starts once the tasks it waits for are done and its "not before" date has passed.
+- **More people isn't twice as fast.** By default 80% of a task can be split between people, so 20 person-days with 2 people take 12 days, not 10. This follows [Amdahl's law](https://en.wikipedia.org/wiki/Amdahl%27s_law).
+- **Planning again never makes it worse.** With the same inputs, the solver starts from the previous plan.
+- **It searches for up to 30 seconds**, and stops after 10 seconds without improvement. To change this, set `SOLVER_TIME_LIMIT` and `SOLVER_UNIMPROVED_LIMIT` in `.env` (copy `.env.example`) and run `make dev` again.
 
 
 ## Sample Use Cases
