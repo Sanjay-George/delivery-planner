@@ -3,9 +3,12 @@
 A simple tool to help plan project delivery within dynamic teams, built with Timefold Solver.
 
 
-<img src="docs/screenshots/hero.png" alt="The +1 Dev scenario compared with Base: everything is done 9 working days earlier, each project's finish moves forward, and the timeline overlays both plans task by task with team load underneath.">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/plan.png">
+  <img src="docs/screenshots/hero.gif" alt="Animation in five steps: add teams and their sizes; add projects with priorities and deadlines; add tasks, each with its effort, the most people on it at once, how much of it can be split between them, and what it waits for; click Plan; see that everything is done on Mar 19 with both deadlines met, who works on what and when, and how busy each team is.">
+</picture>
 
-<sub>Sample Illustration: Adding one developer finishes all projects 9 working days earlier.</sub>
+<sub>Enter your teams, projects and tasks, click **Plan**, and get a schedule with finish dates.</sub>
 
 It answers questions like:
 
@@ -13,9 +16,20 @@ It answers questions like:
 - **Where would more people help?** How many people to add, in which team, and which projects finish sooner.
 - **What happens if priorities change?** Which deliveries move, and by how much.
 
+### What-if scenarios
+
 Add up to 4 scenarios per plan with different team sizes, estimates, priorities or deadlines, and compare finish dates and missed deadlines side by side.
 
-See more [sample use cases](#sample-use-cases).
+#### Sample: What if we add one more developer?
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/screenshots/hero.png">
+  <img src="docs/screenshots/what-if.gif" alt="Animation: a scenario adds one developer to the same plan and is planned again. Everything is done on Mar 8 instead of Mar 19, 9 working days earlier, and all four projects finish sooner. The timeline shows every task before and after, and the Dev team goes from 82% to 68% busy.">
+</picture>
+
+<sub>Same plan, one more developer: everything is done 9 working days earlier.</sub>
+
+See [sample use cases](#sample-use-cases).
 
 ## Prerequisites
 
